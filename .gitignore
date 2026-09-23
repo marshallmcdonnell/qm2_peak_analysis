@@ -27,3 +27,6 @@ results/
 *_spots.png
 *_roi_spots.png
 *_spots.npy
+
+# Local datasets (keep out of git)
+datasets/

@@ -405,7 +405,7 @@ wheels = [
 ]
 
 [[package]]
-name = "hfv2-analysis"
+name = "peak-analysis"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

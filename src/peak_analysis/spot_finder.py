@@ -15,7 +15,7 @@ import numpy as np
 from scipy import ndimage
 from scipy.ndimage import maximum_filter, minimum_filter, label
 
-from hfv2_analysis.loader import DiffractionImage
+from peak_analysis.loader import DiffractionImage
 
 
 # Try to import DIALS for full functionality

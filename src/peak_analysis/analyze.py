@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """
-Main analysis script for HfV2 single crystal diffraction data.
+Main analysis script for diffraction data.
 
 This script demonstrates the basic workflow for analyzing CBF diffraction
 data:
@@ -9,10 +9,10 @@ data:
 3. Find and analyze spots (peaks)
 
 Usage:
-    python -m hfv2_analysis.analyze /path/to/data.cbf
+    python -m peak_analysis.analyze /path/to/data.cbf
     
 Or in Python:
-    from hfv2_analysis import analyze
+    from peak_analysis import analyze
     analyze.run_analysis("/path/to/data.cbf")
 """
 
@@ -23,14 +23,14 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import LogNorm
 
-from hfv2_analysis.loader import load_cbf_file, print_image_info
-from hfv2_analysis.viewer import (
+from peak_analysis.loader import load_cbf_file, print_image_info
+from peak_analysis.viewer import (
     view_diffraction_image,
     view_with_spots,
     plot_intensity_histogram,
     plot_radial_profile,
 )
-from hfv2_analysis.spot_finder import (
+from peak_analysis.spot_finder import (
     auto_tune_roi_integration,
     find_spots,
     find_spots_simple,
@@ -185,7 +185,7 @@ def run_analysis(
         fig_image, ax_image = view_diffraction_image(
             image,
             log_scale=True,
-            title=f"HfV2 Diffraction: {cbf_path.name}",
+            title=f"Diffraction: {cbf_path.name}",
             save_path=str(output_dir / f"{base_name}_image.png") if save_plots else None,
         )
         results["figures"]["diffraction_image"] = fig_image
@@ -249,7 +249,7 @@ def run_analysis(
             best = auto_result.best_params
             print("Suggested manual command:")
             print(
-                "  uv run python -m hfv2_analysis.analyze "
+                "  uv run python -m peak_analysis.analyze "
                 f"{cbf_path} "
                 f"--xmin {col_min} --xmax {col_max} --ymin {row_min} --ymax {row_max} "
                 "--integrate-roi "
@@ -399,7 +399,7 @@ def run_analysis(
 def main():
     """Command-line interface."""
     parser = argparse.ArgumentParser(
-        description="Analyze HfV2 single crystal diffraction data"
+        description="Analyze diffraction data"
     )
     parser.add_argument(
         "cbf_file",

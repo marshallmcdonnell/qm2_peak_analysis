@@ -4,7 +4,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.colors import LogNorm, Normalize
 
-from hfv2_analysis.loader import DiffractionImage
+from peak_analysis.loader import DiffractionImage
 
 
 def view_diffraction_image(

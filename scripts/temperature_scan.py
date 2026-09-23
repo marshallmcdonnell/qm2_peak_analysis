@@ -4,8 +4,8 @@ Batch peak integration over a directory of CBF files organized by temperature.
 
 Each filename is expected to start with the temperature value (in Kelvin) followed
 by an underscore, e.g.:
-    37_HfV2_006_HfV2_PIL10_00000.cbf
-    300_HfV2_042_HfV2_PIL10_00000.cbf
+    37_sample_scan_00000.cbf
+    300_sample_scan_00000.cbf
 
 The script runs ROI peak integration for every CBF file, collects
 (temperature, integrated_signal) pairs, saves them to a CSV, and plots the
@@ -42,13 +42,13 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import LogNorm
 
-from hfv2_analysis.analyze import run_analysis
+from peak_analysis.analyze import run_analysis
 
 
 def _parse_temperature(filename: str) -> float | None:
     """Extract the leading numeric temperature value from a filename.
 
-    Accepts filenames like ``37_HfV2_...cbf`` or ``100_HfV2_...cbf``.
+    Accepts filenames like ``37_sample_...cbf`` or ``100_sample_...cbf``.
     Returns ``None`` if no leading number is found.
     """
     match = re.match(r"^(\d+(?:\.\d+)?)", filename)
@@ -59,7 +59,7 @@ def _parse_temperature(filename: str) -> float | None:
 
 def _build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        description="Batch temperature-scan peak integration for HfV2 CBF datasets."
+        description="Batch temperature-scan peak integration for CBF datasets."
     )
     p.add_argument(
         "directory",
@@ -73,7 +73,7 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--ymin", type=int, required=True, help="ROI row minimum (slow axis)")
     p.add_argument("--ymax", type=int, required=True, help="ROI row maximum (slow axis)")
 
-    # Integration parameters (matching hfv2_analysis.analyze CLI defaults)
+    # Integration parameters (matching peak_analysis.analyze CLI defaults)
     p.add_argument("--integration-threshold-sigma", type=float, default=2.5,
                    metavar="SIGMA",
                    help="Sigma threshold for peak boundary detection (default: 2.5)")
@@ -139,7 +139,7 @@ def main() -> None:
     row_min, row_max, col_min, col_max = roi
 
     results: list[tuple[float, float]] = []
-    roi_snapshots: list[tuple[float, np.ndarray, np.ndarray]] = []  # (temp, roi_data, mask_roi)
+    roi_snapshots: list[tuple[float, np.ndarray, np.ndarray, float]] = []
     skipped: list[str] = []
 
     for cbf_file in cbf_files:
@@ -214,7 +214,7 @@ def main() -> None:
     ax.plot(temperatures, signals, marker="o", linewidth=1.5, markersize=6, color="steelblue")
     ax.set_xlabel("Temperature (K)", fontsize=12)
     ax.set_ylabel("Integrated Signal (counts)", fontsize=12)
-    ax.set_title("HfV2 Peak Intensity vs. Temperature", fontsize=13)
+    ax.set_title("Peak Intensity vs. Temperature", fontsize=13)
     ax.grid(True, linestyle="--", alpha=0.5)
     fig.tight_layout()
     fig.savefig(plot_path, dpi=150)
